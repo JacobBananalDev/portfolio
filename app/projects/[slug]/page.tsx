@@ -83,6 +83,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 </p>
               </div>
 
+              {project.architectureDiagram && (
+                <div className="space-y-4">
+                  <h2 className="text-sm uppercase tracking-widest text-[#6B7280]">
+                    Architecture Diagram
+                  </h2>
+
+                  <div className="border border-[#1E1E1E] rounded-md overflow-hidden">
+                    <img
+                      src={project.architectureDiagram}
+                      alt={`${project.title} architecture diagram`}
+                      className="w-full object-cover"
+                    />
+                  </div>
+                </div>
+              )}
+
               {project.security && (
                 <div className="space-y-4">
                   <h2 className="text-sm uppercase tracking-widest text-[#6B7280]">

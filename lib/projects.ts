@@ -16,6 +16,7 @@ export const projects: Project[] = [
     deployment:
       "The application is containerized using Docker and deployed using a compose-based local orchestration strategy.",
     githubUrl: "https://github.com/JacobBananalDev/greenbook",
+    architectureDiagram: "/diagrams/greenbook-architecture.svg",
   },
   {
     slug: "aegis-cpp",
@@ -32,5 +33,6 @@ export const projects: Project[] = [
     deployment:
       "Dockerized with minimal base images to reduce attack surface and optimize runtime performance.",
     githubUrl: "https://github.com/JacobBananalDev/aegis-cpp",
+    architectureDiagram: "/diagrams/aegis-architecture.svg",
   },
 ];
