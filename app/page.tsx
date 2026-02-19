@@ -5,12 +5,12 @@ export default function Home() {
     <main>
       <section className="py-32">
         <Container>
-          <div className="space-y-6">
-            <h1 className="text-5xl md:text-6xl font-semibold tracking-tight">
+          <div className="space-y-8 max-w-3xl">
+            <h1 className="text-5xl md:text-6xl font-semibold tracking-tight leading-[1.05]">
               Building secure systems.
             </h1>
 
-            <h2 className="text-5xl md:text-6xl font-semibold tracking-tight">
+            <h2 className="text-5xl md:text-6xl font-semibold tracking-tight leading-[1.05] text-[#6B7280]">
               Modernizing legacy software
             </h2>
 
