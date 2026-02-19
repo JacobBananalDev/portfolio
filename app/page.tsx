@@ -1,4 +1,5 @@
 import Container from "@/components/layout/Container";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -84,7 +85,14 @@ export default function Home() {
 
             <div className="space-y-12">
               <div className="space-y-4">
-                <h4 className="text-2xl font-semibold">GreenBook</h4>
+                <h4 className="text-2xl font-semibold">
+                  <Link
+                    href="/projects/greenbook"
+                    className="hover:text-white transition-colors"
+                  >
+                    GreenBook
+                  </Link>
+                </h4>
 
                 <p className="text-[#A3A3A3] leading-relaxed">
                   A layered .NET 8 API with PostgreSQL and JWT authentication,
@@ -98,7 +106,14 @@ export default function Home() {
               </div>
 
               <div className="space-y-4">
-                <h4 className="text-2xl font-semibold">Aegis-CPP</h4>
+                <h4 className="text-2xl font-semibold">
+                  <Link
+                    href="/projects/aegis-cpp"
+                    className="hover:text-white transition-colors"
+                  >
+                    Aegis-CPP
+                  </Link>
+                </h4>
 
                 <p className="text-[#A3A3A3] leading-relaxed">
                   A C++ microservice focused on JWT validation and secure RBAC
