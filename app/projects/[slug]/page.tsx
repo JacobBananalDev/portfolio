@@ -19,16 +19,66 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <main>
-      <section className="py-28">
+      <section className="py-32">
         <Container>
-          <div className="max-w-3xl space-y-12">
-            <h1 className="text-4xl md:text-5xl font-semibold tracking-tight">
-              {project.title}
-            </h1>
+          <div className="max-w-3xl space-y-20">
+            {/* Header */}
+            <div className="space-y-6">
+              <h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-tight">
+                {project.title}
+              </h1>
 
-            <p className="text-[#A3A3A3] leading-relaxed">
-              {project.description}
-            </p>
+              <p className="text-lg text-[#A3A3A3] leading-relaxed">
+                {project.description}
+              </p>
+
+              <p className="text-sm text-[#6B7280]">
+                {project.techStack.join(" · ")}
+              </p>
+            </div>
+
+            {/* Sections */}
+            <div className="space-y-16">
+              <div className="space-y-4">
+                <h2 className="text-sm uppercase tracking-widest text-[#6B7280]">
+                  Overview
+                </h2>
+                <p className="text-[#A3A3A3] leading-relaxed">
+                  {project.overview}
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <h2 className="text-sm uppercase tracking-widest text-[#6B7280]">
+                  Architecture
+                </h2>
+                <p className="text-[#A3A3A3] leading-relaxed">
+                  {project.architecture}
+                </p>
+              </div>
+
+              {project.security && (
+                <div className="space-y-4">
+                  <h2 className="text-sm uppercase tracking-widest text-[#6B7280]">
+                    Security
+                  </h2>
+                  <p className="text-[#A3A3A3] leading-relaxed">
+                    {project.security}
+                  </p>
+                </div>
+              )}
+
+              {project.deployment && (
+                <div className="space-y-4">
+                  <h2 className="text-sm uppercase tracking-widest text-[#6B7280]">
+                    Deployment
+                  </h2>
+                  <p className="text-[#A3A3A3] leading-relaxed">
+                    {project.deployment}
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </Container>
       </section>
