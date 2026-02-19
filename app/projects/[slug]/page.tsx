@@ -35,6 +35,32 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <p className="text-sm text-[#6B7280]">
                 {project.techStack.join(" · ")}
               </p>
+
+              {(project.githubUrl || project.liveUrl) && (
+                <div className="flex gap-6 pt-4 text-sm">
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#A3A3A3] hover:text-white transition-colors"
+                    >
+                      View Source →
+                    </a>
+                  )}
+
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#A3A3A3] hover:text-white transition-colors"
+                    >
+                      Live Demo →
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Sections */}
