@@ -20,6 +20,26 @@ export default function Home() {
           </div>
         </Container>
       </section>
+
+      <section className="py-24 border-t border-[#1E1E1E]">
+        <Container>
+          <div className="max-w-3xl space-y-10">
+            <h3 className="text-sm uppercase tracking-widest text-[#6B7280]">
+              What I Do
+            </h3>
+
+            <div className="space-y-6">
+              <p className="text-xl leading-relaxed">
+                I designed and build secure backend systems using .NET and modern architectural patterns.
+              </p>
+
+              <p className="text-xl leading-relaxed text-[#A3A3A3]">
+                I specialize in modernizing legacy applications into scalable, maintainable WPF and web-based systems with clean seperation of concerns.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </section>
     </main>
   );
 }
