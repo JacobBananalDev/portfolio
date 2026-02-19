@@ -120,6 +120,32 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   </p>
                 </div>
               )}
+
+              {project.keyDecisions && (
+                <div className="space-y-4">
+                  <h2 className="text-sm uppercase tracking-widest text-[#6B7280]">
+                    Key Technical Decisions
+                  </h2>
+                  <ul className="space-y-3 text-[#A3A3A3] leading-relaxed list-disc pl-5">
+                    {project.keyDecisions.map((decision, index) => (
+                      <li key={index}>{decision}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {project.challenges && (
+                <div className="space-y-4">
+                  <h2 className="text-sm uppercase tracking-widest text-[#6B7280]">
+                    Challenges & Tradeoffs
+                  </h2>
+                  <ul className="space-y-3 text-[#A3A3A3] leading-relaxed list-disc pl-5">
+                    {project.challenges.map((challenge, index) => (
+                      <li key={index}>{challenge}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           </div>
         </Container>
