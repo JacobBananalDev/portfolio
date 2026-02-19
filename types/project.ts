@@ -10,4 +10,6 @@ export interface Project {
   githubUrl?: string;
   liveUrl?: string;
   architectureDiagram?: string;
+  keyDecisions?: string[];
+  challenges?: string[];
 }
