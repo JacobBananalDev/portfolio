@@ -9,4 +9,5 @@ export interface Project {
   deployment?: string; // optional
   githubUrl?: string;
   liveUrl?: string;
+  architectureDiagram?: string;
 }
