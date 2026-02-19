@@ -17,7 +17,8 @@ export const metadata: Metadata = {
     default: "Jacob Bananal",
     template: "%s | Jacob Bananal",
   },
-  description: "Software Engineer specializing in .NET, WPF modernization, and secure backend systems.",
+  description:
+    "Software Engineer specializing in .NET, WPF modernization, and secure backend systems.",
 };
 
 export default function RootLayout({
@@ -28,6 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
+        suppressHydrationWarning
         className={`
           ${geistSans.variable} 
           ${geistMono.variable} 
