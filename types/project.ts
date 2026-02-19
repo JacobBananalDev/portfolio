@@ -1,5 +1,5 @@
 export interface Project {
-  slug: string; // used for routing 
+  slug: string; // used for routing
   title: string;
   description: string; // used in featured list
   techStack: string[]; // array for flexibility
@@ -7,4 +7,6 @@ export interface Project {
   architecture: string; // system design explanation
   security?: string; // optional
   deployment?: string; // optional
+  githubUrl?: string;
+  liveUrl?: string;
 }
