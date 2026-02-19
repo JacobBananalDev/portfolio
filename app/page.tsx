@@ -74,6 +74,45 @@ export default function Home() {
           </div>
         </Container>
       </section>
+
+      <section className="py-28 border-t border-[#1E1E1E]">
+        <Container>
+          <div className="max-w-4xl space-y-16">
+            <h3 className="text-sm uppercase tracking-widest text-[#6B7280]">
+              Featured Projects
+            </h3>
+
+            <div className="space-y-12">
+              <div className="space-y-4">
+                <h4 className="text-2xl font-semibold">GreenBook</h4>
+
+                <p className="text-[#A3A3A3] leading-relaxed">
+                  A layered .NET 8 API with PostgreSQL and JWT authentication,
+                  demonstrating clean architecture, Dockerized deployment, and
+                  role-based access control.
+                </p>
+
+                <p className="text-sm text-[#6B7280]">
+                  .NET 8 · PostgreSQL · Docker · JWT · Clean Architecture
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <h4 className="text-2xl font-semibold">Aegis-CPP</h4>
+
+                <p className="text-[#A3A3A3] leading-relaxed">
+                  A C++ microservice focused on JWT validation and secure RBAC
+                  enforcement, containerized and optimized for performance.
+                </p>
+
+                <p className="text-sm text-[#6B7280]">
+                  C++ · JWT · RBAC · Docker · Security Architecture
+                </p>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
     </main>
   );
 }
