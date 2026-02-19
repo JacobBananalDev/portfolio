@@ -1,5 +1,6 @@
 import Container from "@/components/layout/Container";
 import Link from "next/link";
+import { projects } from "@/lib/projects";
 
 export default function Home() {
   return (
@@ -84,46 +85,26 @@ export default function Home() {
             </h3>
 
             <div className="space-y-12">
-              <div className="space-y-4">
-                <h4 className="text-2xl font-semibold">
-                  <Link
-                    href="/projects/greenbook"
-                    className="hover:text-white transition-colors"
-                  >
-                    GreenBook
-                  </Link>
-                </h4>
+              {projects.map((project) => (
+                <div key={project.slug} className="space-y-4">
+                  <h4 className="text-2xl font-semibold">
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="hover:text-white transition-colors"
+                    >
+                      {project.title}
+                    </Link>
+                  </h4>
 
-                <p className="text-[#A3A3A3] leading-relaxed">
-                  A layered .NET 8 API with PostgreSQL and JWT authentication,
-                  demonstrating clean architecture, Dockerized deployment, and
-                  role-based access control.
-                </p>
+                  <p className="text-[#A3A3A3] leading-relaxed">
+                    {project.description}
+                  </p>
 
-                <p className="text-sm text-[#6B7280]">
-                  .NET 8 · PostgreSQL · Docker · JWT · Clean Architecture
-                </p>
-              </div>
-
-              <div className="space-y-4">
-                <h4 className="text-2xl font-semibold">
-                  <Link
-                    href="/projects/aegis-cpp"
-                    className="hover:text-white transition-colors"
-                  >
-                    Aegis-CPP
-                  </Link>
-                </h4>
-
-                <p className="text-[#A3A3A3] leading-relaxed">
-                  A C++ microservice focused on JWT validation and secure RBAC
-                  enforcement, containerized and optimized for performance.
-                </p>
-
-                <p className="text-sm text-[#6B7280]">
-                  C++ · JWT · RBAC · Docker · Security Architecture
-                </p>
-              </div>
+                  <p className="text-sm text-[#6B7280]">
+                    {project.techStack.join(" · ")}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </Container>
