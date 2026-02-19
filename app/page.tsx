@@ -6,7 +6,7 @@ export default function Home() {
       <section className="py-32">
         <Container>
           <div className="space-y-8 max-w-3xl">
-            <h1 className="text-5xl md:text-6xl font-semibold tracking-tight leading-[1.05]">
+            <h1 className="text-5xl md:text-7xl font-semibold tracking-tight leading-[1.05]">
               Building secure systems.
             </h1>
 
@@ -22,9 +22,9 @@ export default function Home() {
         </Container>
       </section>
 
-      <section className="py-24 border-t border-[#1E1E1E]">
+      <section className="py-28 border-t border-[#1E1E1E]">
         <Container>
-          <div className="max-w-3xl space-y-10">
+          <div className="max-w-4xl space-y-10">
             <h3 className="text-sm uppercase tracking-widest text-[#6B7280]">
               What I Do
             </h3>
@@ -45,7 +45,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <section className="py-24 border-t border-[#1E1E1E]">
+      <section className="py-28 border-t border-[#1E1E1E]">
         <Container>
           <div className="max-w-3xl space-y-12">
             <h3 className="text-sm uppercase tracking-widest text-[#6B7280]">
