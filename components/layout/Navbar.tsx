@@ -20,14 +20,14 @@ export default function Navbar() {
           </Link>
 
           <Link
-            href="/"
+            href="/about"
             className="hover:text-white transition-colors"
           >
             About
           </Link>
 
           <Link
-            href="/"
+            href="/contact"
             className="hover:text-white transition-colors"
           >
             Contact
