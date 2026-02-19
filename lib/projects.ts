@@ -15,6 +15,7 @@ export const projects: Project[] = [
       "JWT-based authentication with role validation and token expiration policies. Sensitive configuration is handled through environment variables.",
     deployment:
       "The application is containerized using Docker and deployed using a compose-based local orchestration strategy.",
+    githubUrl: "https://github.com/JacobBananalDev/greenbook",
   },
   {
     slug: "aegis-cpp",
@@ -30,5 +31,6 @@ export const projects: Project[] = [
       "Implements strict token validation rules and protects against malformed token injection and signature spoofing.",
     deployment:
       "Dockerized with minimal base images to reduce attack surface and optimize runtime performance.",
+    githubUrl: "https://github.com/JacobBananalDev/aegis-cpp",
   },
 ];
