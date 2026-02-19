@@ -17,6 +17,17 @@ export const projects: Project[] = [
       "The application is containerized using Docker and deployed using a compose-based local orchestration strategy.",
     githubUrl: "https://github.com/JacobBananalDev/greenbook",
     architectureDiagram: "/diagrams/greenbook-architecture.svg",
+    keyDecisions: [
+      "Adopted layered architecture to enforce separation of concerns and long-term maintainability.",
+      "Implemented stateless JWT authentication to support horizontal scaling.",
+      "Containerized the application to standardize environments across development and deployment.",
+    ],
+
+    challenges: [
+      "Balancing clean architectural boundaries while keeping the project lightweight.",
+      "Designing authentication flows that remain secure without introducing unnecessary complexity.",
+      "Structuring Docker configuration for reproducible local and cloud environments.",
+    ],
   },
   {
     slug: "aegis-cpp",
@@ -34,5 +45,14 @@ export const projects: Project[] = [
       "Dockerized with minimal base images to reduce attack surface and optimize runtime performance.",
     githubUrl: "https://github.com/JacobBananalDev/aegis-cpp",
     architectureDiagram: "/diagrams/aegis-architecture.svg",
+    keyDecisions: [
+      "Separated cryptographic validation from RBAC enforcement to improve modularity.",
+      "Designed the service as stateless to allow horizontal scaling in cloud environments.",
+    ],
+
+    challenges: [
+      "Ensuring strict token validation while maintaining performance efficiency.",
+      "Designing a clean modular validation pipeline without overengineering the system.",
+    ],
   },
 ];
