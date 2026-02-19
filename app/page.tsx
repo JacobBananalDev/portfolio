@@ -5,9 +5,19 @@ export default function Home() {
     <main>
       <section className="py-32">
         <Container>
-          <h1 className="text-4xl font-semibold tracking-tight">
-            jacobbananal.dev
-          </h1>
+          <div className="space-y-6">
+            <h1 className="text-5xl md:text-6xl font-semibold tracking-tight">
+              Building secure systems.
+            </h1>
+
+            <h2 className="text-5xl md:text-6xl font-semibold tracking-tight">
+              Modernizing legacy software
+            </h2>
+
+            <p className="text-lg text-[#A3A3A3] max-w-xl pt-6">
+              Software Engineer specializing in .NET, WPF modernization, and secure backend systems.
+            </p>
+          </div>
         </Container>
       </section>
     </main>
