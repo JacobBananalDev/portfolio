@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
+import BootLoader from "@/components/ui/BootLoader";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -39,6 +40,7 @@ export default function RootLayout({
           min-h-screen
           pt-32`}
       >
+        <BootLoader/>
         <Navbar/>
         {children}
       </body>
