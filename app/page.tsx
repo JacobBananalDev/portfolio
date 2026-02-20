@@ -1,111 +1,59 @@
 import Container from "@/components/layout/Container";
-import Link from "next/link";
-import { projects } from "@/lib/projects";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <main>
-      <section className="py-32">
+      <section className="py-40">
         <Container>
-          <div className="space-y-8 max-w-3xl">
-            <h1 className="text-5xl md:text-7xl font-semibold tracking-tight leading-[1.05]">
-              Building secure systems.
-            </h1>
+          <div className="grid md:grid-cols-2 gap-20 items-center">
 
-            <h2 className="text-5xl md:text-6xl font-semibold tracking-tight leading-[1.05] text-[#6B7280]">
-              Modernizing legacy software
-            </h2>
-
-            <p className="text-lg text-[#A3A3A3] max-w-xl pt-6">
-              Software Engineer specializing in .NET, WPF modernization, and
-              secure backend systems.
-            </p>
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-28 border-t border-[#1E1E1E]">
-        <Container>
-          <div className="max-w-4xl space-y-10">
-            <h3 className="text-sm uppercase tracking-widest text-[#6B7280]">
-              What I Do
-            </h3>
-
-            <div className="space-y-6">
-              <p className="text-xl leading-relaxed">
-                I designed and build secure backend systems using .NET and
-                modern architectural patterns.
-              </p>
-
-              <p className="text-xl leading-relaxed text-[#A3A3A3]">
-                I specialize in modernizing legacy applications into scalable,
-                maintainable WPF and web-based systems with clean seperation of
-                concerns.
-              </p>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-28 border-t border-[#1E1E1E]">
-        <Container>
-          <div className="max-w-3xl space-y-12">
-            <h3 className="text-sm uppercase tracking-widest text-[#6B7280]">
-              Experience
-            </h3>
-
+            {/* Left Text */}
             <div className="space-y-8">
-              <div className="space-y-2">
-                <p className="text-xl font-medium">Software Engineer · Tek84</p>
-                <p className="text-[#6B7280]">
-                  Modernizing legacy security-scanner software into scalable WPF
-                  and .NET systems.
-                </p>
-              </div>
+              <h1 className="text-5xl md:text-6xl font-semibold tracking-tight leading-[1.05]">
+                Backend Engineer
+                <br />
+                Building <span className="text-amber-400">Secure Systems.</span>
+              </h1>
 
-              <div className="space-y-2">
-                <p className="text-xl font-medium">
-                  Backend & Architecture Focus
-                </p>
-                <p className="text-[#6B7280]">
-                  Designing JWT-based authentication systems, API architectures,
-                  and deployment strategies.
-                </p>
-              </div>
+              <p className="text-lg text-neutral-400 leading-relaxed max-w-xl">
+                I design scalable backend architectures, authentication systems,
+                and cloud-ready applications using .NET, C++, and modern infrastructure.
+              </p>
             </div>
-          </div>
-        </Container>
-      </section>
 
-      <section className="py-28 border-t border-[#1E1E1E]">
-        <Container>
-          <div className="max-w-4xl space-y-16">
-            <h3 className="text-sm uppercase tracking-widest text-[#6B7280]">
-              Featured Projects
-            </h3>
+            {/* Code Window - Windows Style */}
+            <div className="bg-[#111214] border border-white/10 rounded-xl shadow-2xl overflow-hidden max-w-md ml-auto">
 
-            <div className="space-y-12">
-              {projects.map((project) => (
-                <div key={project.slug} className="space-y-4">
-                  <h4 className="text-2xl font-semibold">
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="hover:text-white transition-colors"
-                    >
-                      {project.title}
-                    </Link>
-                  </h4>
+              {/* Windows Title Bar */}
+              <div className="flex items-center justify-between px-4 py-2 bg-[#1A1B1E] border-b border-white/10">
+                <span className="text-xs text-neutral-400">
+                  portfolio.tsx
+                </span>
 
-                  <p className="text-[#A3A3A3] leading-relaxed">
-                    {project.description}
-                  </p>
-
-                  <p className="text-sm text-[#6B7280]">
-                    {project.techStack.join(" · ")}
-                  </p>
+                <div className="flex gap-2">
+                  <div className="w-3 h-3 bg-neutral-500 rounded-sm" />
+                  <div className="w-3 h-3 bg-neutral-500 rounded-sm" />
+                  <div className="w-3 h-3 bg-red-500 rounded-sm" />
                 </div>
-              ))}
+              </div>
+
+              {/* Code Content */}
+              <div className="p-6">
+                <pre className="text-sm text-neutral-300 leading-relaxed">
+                  {`// portfolio.tsx
+
+import { Engineer } from "@systems";
+
+const Jacob = new Engineer({
+  focus: "Backend & Cloud",
+  stack: [".NET", "C++", "AWS"],
+  mindset: "Scalable. Secure. Maintainable."
+});`}
+                </pre>
+              </div>
+
             </div>
+
           </div>
         </Container>
       </section>

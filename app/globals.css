@@ -1,11 +1,36 @@
 @import "tailwindcss";
 
-html,
-body {
-  background: #0a0a0a;
-  color: #eaeaea;
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #0c0f16;
 }
 
-* {
-  border-color: #1e1e1e;
+/* GRID BASE */
+body {
+  position: relative;
+  background-image:
+    linear-gradient(rgba(30,144,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30,144,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* FADE + DEPTH */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 70% 40%,
+      rgba(30,144,255,0.10),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at center,
+      transparent 55%,
+      #0c0f16 100%
+    );
+  pointer-events: none;
+  z-index: 0;
 }

@@ -35,9 +35,9 @@ export default function RootLayout({
           ${geistSans.variable} 
           ${geistMono.variable} 
           antialiased
-          bg-[#0A0A0A]
           text-[#EAEAEA]
-          min-h-screen`}
+          min-h-screen
+          pt-32`}
       >
         <Navbar/>
         {children}
