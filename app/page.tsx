@@ -1,4 +1,5 @@
 import Container from "@/components/layout/Container";
+import CodeWindow from "@/components/ui/CodeWindow";
 
 export default function HomePage() {
   return (
@@ -22,37 +23,17 @@ export default function HomePage() {
             </div>
 
             {/* Code Window - Windows Style */}
-            <div className="bg-[#111214] border border-white/10 rounded-xl shadow-2xl overflow-hidden max-w-md ml-auto">
-
-              {/* Windows Title Bar */}
-              <div className="flex items-center justify-between px-4 py-2 bg-[#1A1B1E] border-b border-white/10">
-                <span className="text-xs text-neutral-400">
-                  portfolio.tsx
-                </span>
-
-                <div className="flex gap-2">
-                  <div className="w-3 h-3 bg-neutral-500 rounded-sm" />
-                  <div className="w-3 h-3 bg-neutral-500 rounded-sm" />
-                  <div className="w-3 h-3 bg-red-500 rounded-sm" />
-                </div>
-              </div>
-
-              {/* Code Content */}
-              <div className="p-6">
-                <pre className="text-sm text-neutral-300 leading-relaxed">
-                  {`// portfolio.tsx
-
-import { Engineer } from "@systems";
+            <CodeWindow
+              title="portfolio.tsx"
+              language="typescript"
+              code={`import { Engineer } from "@systems";
 
 const Jacob = new Engineer({
   focus: "Backend & Cloud",
   stack: [".NET", "C++", "AWS"],
   mindset: "Scalable. Secure. Maintainable."
 });`}
-                </pre>
-              </div>
-
-            </div>
+            />
 
           </div>
         </Container>
