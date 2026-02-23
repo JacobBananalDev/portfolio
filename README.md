@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JacobBananal.dev
 
-## Getting Started
+Modern developer portfolio built with **Next.js 14**, **TypeScript**, and **Tailwind CSS**.
 
-First, run the development server:
+Showcasing backend-focused engineering projects, system design thinking, and modern UI architecture.
+
+---
+
+## 🌐 Live Site
+
+🔗 https://jacobbananal-dev.vercel.app
+
+---
+
+## 🖥 Preview
+
+### Desktop
+
+![Desktop Preview](/public/readme/hero-desktop.png)
+
+### Mobile
+
+![Mobile Preview](/public/readme/hero-mobile.png)
+
+---
+
+## 🧱 Tech Stack
+
+- Next.js 14 (App Router)
+- TypeScript
+- Tailwind CSS
+- React
+- Vercel Deployment
+- Semantic Versioning
+
+---
+
+## ✨ Key Features
+
+- Modern responsive UI
+- Dynamic project routing (`/projects/[slug]`)
+- Custom `CodeWindow` component
+- Modular architecture
+- Clean component separation
+- Production deployment pipeline via Vercel
+- Versioned releases
+
+---
+
+## 📂 Project Structure
+
+
+app/
+components/
+lib/
+public/
+
+
+### `app/`
+Routing and page structure (App Router)
+
+### `components/`
+Reusable UI components (Navbar, Footer, CodeWindow, Sections)
+
+### `lib/`
+Project data and configuration
+
+### `public/`
+Static assets and preview images
+
+---
+
+## 🚀 Development
+
+Install dependencies:
 
 ```bash
+npm install
+
+Run development server:
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+http://localhost:3000
+📦 Deployment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Automatically deployed on push to main via Vercel.
 
-## Learn More
+Production branch: main
+Development branch: develop
 
-To learn more about Next.js, take a look at the following resources:
+🔢 Versioning
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This project follows Semantic Versioning:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+MAJOR → Breaking changes
 
-## Deploy on Vercel
+MINOR → Feature additions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+PATCH → Improvements & fixes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Current Version: 1.1.1
+
+👨‍💻 Author
+
+Jacob Bananal
+Backend & Cloud Engineer
+
+GitHub: https://github.com/JacobBananalDev
+
+LinkedIn: https://www.linkedin.com/in/jacob-bananal-76a418217/
+
+📜 License
+
+Personal portfolio project. Not open-source licensed for reuse.
