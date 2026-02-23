@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Jacob Bananal",
+    default: "Jacob Bananal | Software Engineer",
     template: "%s | Jacob Bananal",
   },
   description:
@@ -37,14 +37,28 @@ export default function RootLayout({
           ${geistSans.variable} 
           ${geistMono.variable} 
           antialiased
+          relative
+          bg-[#0a0f1c]
           text-[#EAEAEA]
           min-h-screen
           pt-32`}
       >
-        <BootLoader/>
-        <Navbar/>
+        {/* Global Ambient Glow */}
+        <div className="pointer-events-none fixed inset-0 -z-10">
+          <div
+            className="absolute top-[-20%] left-[-10%] w-300 h-300 
+                    bg-blue-600/15 blur-[220px] rounded-full"
+          />
+
+          <div
+            className="absolute bottom-[-25%] right-[-15%] w-250 h-250 
+                    bg-blue-500/10 blur-[200px] rounded-full"
+          />
+        </div>
+        <BootLoader />
+        <Navbar />
         {children}
-        <Footer/>
+        <Footer />
       </body>
     </html>
   );

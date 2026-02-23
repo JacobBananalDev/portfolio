@@ -1,110 +1,123 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Code2, Menu, X } from "lucide-react";
+import { useState } from "react";
+import { FaLinkedin, FaGithub } from "react-icons/fa";
+import { HiOutlineMail } from "react-icons/hi";
 
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  const navLinks = [
+  const navItems = [
     { name: "Home", href: "/" },
     { name: "Projects", href: "/projects" },
     { name: "Contact", href: "/contact" },
   ];
 
   return (
-    <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-6">
-      <nav className="w-full max-w-6xl backdrop-blur-md bg-black/60 border border-white/10 rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
-
-        <div className="flex justify-between items-center px-6 py-4">
-
-          {/* Brand */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-sm font-semibold tracking-wide text-white hover:text-blue-400 transition-colors"
-            onClick={() => setOpen(false)}
+    <header className="sticky top-0 z-50 w-full bg-[#0b0f1a]/95 backdrop-blur-md border-b border-white/5">
+      <div className="max-w-6xl mx-auto px-6 md:px-8 py-4 flex items-center justify-between">
+        {/* Logo */}
+        <Link href="/" className="flex items-center gap-3 group">
+          <span
+            className={`text-lg transition ${
+              pathname === "/"
+                ? "text-blue-500"
+                : "text-neutral-400 group-hover:text-white"
+            }`}
           >
-            <Code2 className="w-4 h-4 text-blue-400" />
+            &lt;/&gt;
+          </span>
+          <span className="text-neutral-200 font-medium tracking-tight">
             jacobbananal.dev
-          </Link>
+          </span>
+        </Link>
 
-          {/* Desktop Links */}
-          <div className="hidden md:flex gap-10 text-sm text-neutral-400">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-4">
+          {navItems.map((item) => {
+            const active = pathname === item.href;
 
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`relative group transition-colors duration-300 ${
-                    isActive ? "text-white" : "hover:text-white"
-                  }`}
-                >
-                  {link.name}
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`transition duration-200 ${
+                  active
+                    ? "text-blue-400 font-medium"
+                    : "text-neutral-400 hover:text-white"
+                }`}
+              >
+                {active ? `<${item.name}/>` : item.name}
+              </Link>
+            );
+          })}
+        </nav>
 
-                  <span
-                    className={`absolute left-0 -bottom-1 h-0.5 bg-blue-500 transition-all duration-300 ${
-                      isActive ? "w-full" : "w-0 group-hover:w-full"
-                    }`}
-                  ></span>
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* Desktop Resume */}
-          <Link
-            href="/resume.pdf"
+        {/* Right Icons (Desktop) */}
+        <div className="hidden md:flex items-center gap-6 text-neutral-400 text-lg">
+          <a
+            href="https://www.linkedin.com/in/jacob-bananal-76a418217/"
             target="_blank"
-            className="hidden md:inline-flex items-center bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium px-4 py-2 rounded-md transition-all duration-300"
+            className="hover:text-white transition"
           >
-            Resume
-          </Link>
-
-          {/* Mobile Toggle */}
-          <button
-            onClick={() => setOpen(!open)}
-            className="md:hidden text-white"
+            <FaLinkedin />
+          </a>
+          <a
+            href="https://github.com/JacobBananalDev"
+            target="_blank"
+            className="hover:text-white transition"
           >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
+            <FaGithub />
+          </a>
+          <a
+            href="bananal.r.jacob@gmail.com"
+            className="hover:text-white transition"
+          >
+            <HiOutlineMail />
+          </a>
         </div>
 
-        {/* Mobile Menu */}
-        {open && (
-          <div className="md:hidden border-t border-white/10 px-6 py-4 space-y-4 text-neutral-300 bg-black/70 backdrop-blur-md rounded-b-xl">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+        {/* Mobile Hamburger */}
+        <button
+          onClick={() => setOpen(!open)}
+          className="md:hidden text-neutral-300 text-2xl"
+        >
+          ☰
+        </button>
+      </div>
 
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className={`block text-sm ${
-                    isActive ? "text-white" : "hover:text-white"
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
+      {/* Mobile Dropdown */}
+      {open && (
+        <div className="md:hidden border-t border-white/5 bg-[#0b0f1a]/95 px-6 pb-6 pt-4 space-y-4">
+          {navItems.map((item) => {
+            const active = pathname === item.href;
 
-            <Link
-              href="/resume.pdf"
-              target="_blank"
-              className="block text-sm text-blue-400 hover:text-blue-300"
-              onClick={() => setOpen(false)}
-            >
-              Resume
-            </Link>
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className={`block py-3 text-base transition ${
+                  active
+                    ? "text-blue-400 font-medium"
+                    : "text-neutral-400 hover:text-white"
+                }`}
+              >
+                {active ? `<${item.name}/>` : item.name}
+              </Link>
+            );
+          })}
+
+          <div className="flex gap-6 pt-4 text-neutral-400 text-xl">
+            <FaLinkedin />
+            <FaGithub />
+            <HiOutlineMail />
           </div>
-        )}
-      </nav>
-    </div>
+        </div>
+      )}
+    </header>
   );
 }
