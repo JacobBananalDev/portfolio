@@ -55,4 +55,41 @@ export const projects: Project[] = [
       "Designing a clean modular validation pipeline without overengineering the system.",
     ],
   },
+  {
+    slug: "octagoniq",
+    title: "OctagonIQ",
+    description:
+      "A production-grade FastAPI backend for MMA analytics featuring JWT authentication, role-based access control, Dockerized PostgreSQL, Pytest integration testing, and CI automation.",
+    techStack: [
+      "Python 3.12",
+      "FastAPI",
+      "SQLAlchemy 2.0",
+      "PostgreSQL",
+      "Docker",
+      "Pytest",
+      "JWT",
+      "GitHub Actions",
+    ],
+    overview:
+      "OctagonIQ is a backend-focused API engineered to model fighters, fights, and events while enforcing secure authentication and modular architecture. The project demonstrates production-grade backend patterns including dependency injection, database session management, automated testing, and containerized development.",
+    architecture:
+      "The system follows a modular layered design: API routes handle HTTP requests, service logic encapsulates domain behavior, SQLAlchemy ORM manages relational persistence, and PostgreSQL stores structured data. Dependency overrides are used in testing to isolate database sessions and ensure reproducibility.",
+    security:
+      "Implements OAuth2 password flow with JWT access tokens, bcrypt password hashing, and role-based access control. Admin-only endpoints are enforced via dependency-based authorization guards.",
+    deployment:
+      "Fully containerized using Docker and orchestrated via docker-compose. Includes automated backend testing through GitHub Actions CI. Designed for future AWS + Terraform infrastructure deployment.",
+    githubUrl: "https://github.com/JacobBananalDev/octagoniq",
+    architectureDiagram: "/diagrams/octagoniq-architecture.png",
+    keyDecisions: [
+      "Adopted modular architecture to separate routing, business logic, and persistence layers.",
+      "Implemented stateless JWT authentication to enable horizontal scalability.",
+      "Integrated Pytest with isolated test database sessions to ensure deterministic CI runs.",
+      "Containerized both API and PostgreSQL to standardize development and deployment environments.",
+    ],
+    challenges: [
+      "Designing a reliable test database setup with dependency overrides and session isolation.",
+      "Implementing role-based authorization while maintaining clean separation of concerns.",
+      "Structuring the project for long-term cloud scalability without premature overengineering.",
+    ],
+  },
 ];
