@@ -13,6 +13,7 @@ import {
   SiGithubactions,
   SiDotnet,
   SiVscodium,
+  SiPython,
 } from "react-icons/si";
 import { FaAws, FaMicrosoft, FaDatabase } from "react-icons/fa";
 
@@ -89,7 +90,8 @@ export default function TechnicalCapabilities() {
                   name="TypeScript"
                   level={85}
                 />
-                <SkillBar icon={<SiGo />} name="Go" level={70} />
+                <SkillBar icon={<SiGo />} name="Go" level={50} />
+                <SkillBar icon={<SiPython/>} name="Python" level={70}/>
               </Category>
 
               <Category title="Frameworks & Runtime">
