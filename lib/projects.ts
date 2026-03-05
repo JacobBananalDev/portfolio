@@ -139,4 +139,50 @@ export const projects: Project[] = [
       "Structuring the project to support both local Docker development and future cloud infrastructure.",
     ],
   },
+  {
+    slug: "resume-match",
+    title: "ResumeMatch",
+    description:
+      "A backend-first Go API that analyzes resumes against job descriptions using skill extraction, normalization, and semantic matching, with Dockerized deployment and CI/CD automation.",
+
+    techStack: [
+      "Go",
+      "Chi Router",
+      "Docker",
+      "Docker Compose",
+      "GitHub Actions",
+      "OpenAI (architecture ready)",
+      "REST API",
+    ],
+
+    overview:
+      "ResumeMatch is a backend service designed to evaluate resumes against job descriptions and return a compatibility score, matched skills, missing skills, and improvement recommendations. The project demonstrates backend system design, skill extraction pipelines, semantic expansion, containerization, and CI/CD automation.",
+
+    architecture:
+      "The service follows a layered architecture: HTTP handlers process incoming requests through a Chi router, service logic orchestrates analysis workflows, and an analyzer engine performs skill extraction, normalization, semantic expansion, and scoring. The architecture isolates business logic from transport layers to maintain modularity and testability.",
+
+    security:
+      "Environment variables are used for configuration management and optional AI provider credentials. Middleware enforces rate limiting and structured request logging to improve observability and protect the API from excessive requests.",
+
+    deployment:
+      "The API is containerized using Docker with a multi-stage build for minimal runtime images. Docker Compose provides local orchestration, and GitHub Actions CI/CD automatically builds, tests, and publishes Docker images to GitHub Container Registry.",
+
+    githubUrl: "https://github.com/JacobBananalDev/resume-match",
+
+    architectureDiagram: "/diagrams/resume-match-architecture.svg",
+
+    keyDecisions: [
+      "Designed a layered architecture separating HTTP handlers, service logic, and analysis engines to improve maintainability.",
+      "Implemented skill normalization and synonym mapping to improve resume-job matching accuracy.",
+      "Added semantic skill expansion to capture related technologies beyond simple keyword matching.",
+      "Containerized the service using multi-stage Docker builds to produce lightweight runtime images.",
+      "Automated builds and container publishing using GitHub Actions CI/CD pipelines.",
+    ],
+
+    challenges: [
+      "Designing a skill extraction pipeline that balances deterministic keyword matching with extensibility for future AI integration.",
+      "Structuring the analyzer to support synonym normalization and semantic expansion without overcomplicating the system.",
+      "Integrating containerized development workflows while maintaining fast local iteration.",
+    ],
+  },
 ];
