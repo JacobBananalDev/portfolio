@@ -92,4 +92,51 @@ export const projects: Project[] = [
       "Structuring the project for long-term cloud scalability without premature overengineering.",
     ],
   },
+  {
+    slug: "crypto-tracker",
+    title: "Crypto Tracker",
+    description:
+      "A full-stack cryptocurrency portfolio tracking platform featuring a FastAPI backend, Next.js dashboard, automated price ingestion workers, Dockerized services, and Terraform infrastructure.",
+
+    techStack: [
+      "Python 3.12",
+      "FastAPI",
+      "SQLAlchemy 2.0",
+      "PostgreSQL",
+      "Next.js",
+      "TypeScript",
+      "Docker",
+      "Terraform",
+      "GitHub Actions",
+    ],
+
+    overview:
+      "Crypto Tracker is a full-stack application designed to track cryptocurrency portfolios, fetch live market data, and visualize historical price trends. The project demonstrates production-style backend architecture with background price ingestion, containerized services, and a modern frontend dashboard.",
+
+    architecture:
+      "The platform follows a backend-first architecture where FastAPI provides versioned REST endpoints, SQLAlchemy manages persistence with PostgreSQL, and a background worker periodically fetches market data from external APIs. A Next.js frontend consumes the API to display portfolio values and price charts. Services are containerized with Docker and infrastructure is defined using Terraform.",
+
+    security:
+      "Configuration is managed through environment variables and containerized services. Future enhancements include authentication, rate limiting, and API gateway integration.",
+
+    deployment:
+      "The system is containerized with Docker and orchestrated locally using Docker Compose. CI/CD pipelines build Docker images through GitHub Actions, while Terraform is used to define infrastructure for future AWS deployment.",
+
+    githubUrl: "https://github.com/JacobBananalDev/crypto-tracker",
+
+    architectureDiagram: "/diagrams/crypto-tracker-architecture.png",
+
+    keyDecisions: [
+      "Adopted a backend-first architecture to ensure API stability before building the frontend.",
+      "Implemented a background worker to ingest market prices without blocking API requests.",
+      "Containerized services using Docker to standardize development and deployment environments.",
+      "Structured infrastructure using Terraform to support scalable cloud deployments.",
+    ],
+
+    challenges: [
+      "Handling external API rate limits when fetching cryptocurrency price data.",
+      "Designing a background worker system that updates prices without impacting API performance.",
+      "Structuring the project to support both local Docker development and future cloud infrastructure.",
+    ],
+  },
 ];
