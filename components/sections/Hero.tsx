@@ -1,5 +1,6 @@
 import Container from "@/components/layout/Container";
 import CodeWindow from "@/components/ui/CodeWindow";
+import Link from "next/link";
 
 export default function Hero() {
   return (
@@ -26,19 +27,19 @@ export default function Hero() {
             </p>
 
             <div className="flex gap-6">
-              <a
+              <Link
                 href="/projects"
                 className="px-8 py-3 bg-blue-600 hover:bg-blue-500 transition rounded-md font-medium shadow-[0_10px_40px_rgba(59,130,246,0.35)]"
               >
                 View Projects
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="/contact"
                 className="px-8 py-3 border border-white/10 hover:border-white/20 hover:bg-white/5 transition rounded-md font-medium"
               >
                 Contact
-              </a>
+              </Link>
             </div>
           </div>
 

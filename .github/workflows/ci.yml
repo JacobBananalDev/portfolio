@@ -5,28 +5,61 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build:
+    name: Build
     runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Guix
+        uses: PromyLOPh/guix-install-action@28ffda077fe9b9f0c94d79ac2c7ea9aad8d6cf46 # v1
+        with:
+          pullAfterInstall: 'false'
+
+      - name: Install npm dependencies
+        run: guix time-machine --channels=channels.scm -- shell --manifest=manifest.scm -- ./run.ysh install --no-audit
+
+      - name: Build
+        run: guix time-machine --channels=channels.scm -- shell --manifest=manifest.scm -- ./run.ysh build
+
+  checks:
+    name: ${{ matrix.name }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Lint
+            task: lint
+          - name: Type check
+            task: typecheck
+          - name: Vulnerability check
+            task: vuln
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - name: Install Guix
+        uses: PromyLOPh/guix-install-action@28ffda077fe9b9f0c94d79ac2c7ea9aad8d6cf46 # v1
         with:
-          node-version: 22
-          cache: 'npm'
+          pullAfterInstall: 'false'
 
-      - name: Install dependencies
-        run: npm install
+      - name: Install npm dependencies
+        run: guix time-machine --channels=channels.scm -- shell --manifest=manifest.scm -- ./run.ysh install --no-audit
 
-      - name: Lint
-        run: npm run lint
-
-      - name: Type check
-        run: npx tsc --noEmit
-
-      - name: Build project
-        run: npm run build
+      - name: Run check
+        env:
+          TASK: ${{ matrix.task }}
+        run: guix time-machine --channels=channels.scm -- shell --manifest=manifest.scm -- ./run.ysh "$TASK"

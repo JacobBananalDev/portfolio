@@ -1,6 +1,5 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { HiCode } from "react-icons/hi";
-import pkg from "../../package.json";
 
 export default function Footer() {
   return (
@@ -22,7 +21,7 @@ export default function Footer() {
           <div className="text-sm text-neutral-500 text-center">
             © {new Date().getFullYear()} Jacob Bananal
             <span className="mx-2">•</span>
-            <span className="text-neutral-600">v{pkg.version}</span>
+            <span className="text-neutral-600">{process.env.NEXT_PUBLIC_APP_VERSION}</span>
           </div>
 
           {/* Socials */}

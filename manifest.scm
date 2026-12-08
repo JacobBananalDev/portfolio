@@ -1,5 +1,8 @@
 (specifications->manifest
  '("bash"
    "coreutils"
+   "gawk"
+   "git"
    "node"
-   "nss-certs"))
+   "nss-certs"
+   "oils-for-unix"))

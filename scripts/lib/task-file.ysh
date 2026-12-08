@@ -1,0 +1,211 @@
+var _color = '0'
+var _task_file = TASK_FILE
+
+proc _configure-colors {
+  setglobal _color = '0'
+  if (get(ENV, 'NO_COLOR', '') === '' and get(ENV, 'TERM', '') !== 'dumb') {
+    if test -t 1 {
+      setglobal _color = '1'
+    }
+  }
+}
+
+proc _list-tasks (menu) {
+  _configure-colors
+  var awk_program = r'''
+    BEGIN {
+      if (color == 1) {
+        ACCENT = "\033[36m"
+        RESET = "\033[0m"
+      }
+    }
+    /^## summary: / { summary = substr($0, 13); next }
+    match($0, /^[[:space:]]*proc[[:space:]]+[A-Za-z][A-Za-z0-9-]*/) {
+      name = substr($0, RSTART, RLENGTH)
+      sub(/^[[:space:]]*proc[[:space:]]+/, "", name)
+      if (name != "penv") {
+        if (menu == 1) {
+          printf "  %s%-12s%s  %s\n", ACCENT, name, RESET, summary
+        } else {
+          printf "%s%s%s%s\n", ACCENT, name, RESET, (summary ? " - " summary : "")
+        }
+      }
+      summary = ""
+      next
+    }
+    /^[[:space:]]*proc[[:space:]]+_/ { summary = "" }
+  '''
+  awk -v color=$_color -v menu=$menu $awk_program $_task_file | sort
+}
+
+proc _print-menu {
+  _configure-colors
+  awk -v color=$_color r'''
+    BEGIN {
+      if (color == 1) {
+        BOLD = "\033[1;34m"
+        ACCENT = "\033[36m"
+        YELLOW = "\033[33m"
+        RESET = "\033[0m"
+      }
+      print ""
+      print BOLD "  JacobBananalDev Portfolio" RESET
+      print ""
+      print BOLD "  USAGE" RESET
+      print "  ./run.ysh TASK [ARG...]"
+      print ""
+      print BOLD "  HOW TO USE" RESET
+      print "  Choose a task below and run " YELLOW "./run.ysh" RESET " TASK."
+      print "  Run " YELLOW "./run.ysh" RESET " TASK --help for task options."
+      print "  Run " YELLOW "./run.ysh" RESET " list-tasks to list tasks without installing."
+      print ""
+      print BOLD "  AVAILABLE TASKS" RESET
+    }
+  '''
+  _list-tasks '1'
+  printf '\n'
+}
+
+proc _is-task (name) {
+  var awk_program = r'''
+    match($0, /^[[:space:]]*proc[[:space:]]+[A-Za-z][A-Za-z0-9-]*/) {
+      name = substr($0, RSTART, RLENGTH)
+      sub(/^[[:space:]]*proc[[:space:]]+/, "", name)
+      if (name == task) found = 1
+    }
+    END { print found ? "1" : "0" }
+  '''
+  awk -v task=$name $awk_program $_task_file
+}
+
+proc _print-help (name) {
+  _configure-colors
+  var awk_program = r'''
+    BEGIN {
+      if (color == 1) {
+        BOLD = "\033[1;34m"
+        ACCENT = "\033[36m"
+        RESET = "\033[0m"
+      }
+    }
+    /^## usage: / { usage = substr($0, 11); section = ""; next }
+    /^## summary: / { summary = substr($0, 13); section = ""; next }
+    /^## description:/ { section = "description"; next }
+    /^## options:/ { section = "options"; next }
+    /^## / {
+      if (section == "description") description = description "  " substr($0, 4) "\n"
+      if (section == "options") options = options "  " substr($0, 4) "\n"
+      next
+    }
+    match($0, /^[[:space:]]*proc[[:space:]]+[A-Za-z][A-Za-z0-9-]*/) {
+      name = substr($0, RSTART, RLENGTH)
+      sub(/^[[:space:]]*proc[[:space:]]+/, "", name)
+      if (name == task) {
+        print BOLD "USAGE: " RESET (usage ? usage : "./run.ysh " task " [-h, --help]") "\n"
+        print summary "\n"
+        if (description) print BOLD "DESCRIPTION:" RESET "\n" description
+        print BOLD "OPTIONS:" RESET
+        print "  " ACCENT "-h, --help" RESET "          Show this help"
+        if (options) printf "%s", options
+        exit
+      }
+      usage = summary = description = options = section = ""
+      next
+    }
+    /^[[:space:]]*proc[[:space:]]+_/ {
+      usage = summary = description = options = section = ""
+    }
+  '''
+  awk -v task=$name -v color=$_color $awk_program $_task_file
+  printf '\nOther arguments are forwarded to the underlying command where supported.\n'
+  printf 'Place -- before arguments to pass --help through to that command.\n'
+}
+
+proc _print-list-tasks-help {
+  _configure-colors
+  awk -v color=$_color r'''
+    BEGIN {
+      if (color == 1) {
+        BOLD = "\033[1;34m"
+        ACCENT = "\033[36m"
+        RESET = "\033[0m"
+      }
+      print BOLD "USAGE: " RESET "./run.ysh list-tasks [-h, --help]\n"
+      print "Lists available tasks without initializing dependencies.\n"
+      print BOLD "OPTIONS:" RESET
+      print "  " ACCENT "-h, --help" RESET "          Show this help"
+    }
+  '''
+}
+
+proc _print-general-help {
+  _configure-colors
+  awk -v color=$_color r'''
+    BEGIN {
+      if (color == 1) {
+        BOLD = "\033[1;34m"
+        ACCENT = "\033[36m"
+        RESET = "\033[0m"
+      }
+      print BOLD "USAGE:" RESET "\n  ./run.ysh\n  ./run.ysh TASK [ARG...]\n"
+      print "Run without arguments to initialize dependencies and list tasks.\n"
+      print BOLD "OPTIONS:" RESET
+      print "  " ACCENT "-h, --help" RESET "          Show this help"
+      print "  " ACCENT "list-tasks" RESET "          List available tasks\n"
+      print "Use ./run.ysh TASK --help for task-specific help."
+    }
+  '''
+}
+
+if (len(ARGV) === 0) {
+  _print-menu
+  exit
+}
+
+var task = ARGV[0]
+var args = ARGV[1:]
+
+if (task === 'list-tasks') {
+  if (args === ['-h'] or args === ['--help']) {
+    _print-list-tasks-help
+  } elif (len(args) > 0) {
+    printf 'Usage: ./run.ysh list-tasks\n' >&2
+    exit 1
+  } else {
+    _list-tasks '0'
+  }
+  exit
+}
+
+if (task === '-h' or task === '--help') {
+  _print-general-help
+  exit
+}
+
+var task_found = $(_is-task $task)
+if (task_found !== '1') {
+  printf 'Unknown task: %s\n' $task >&2
+  _list-tasks '0' >&2
+  exit 1
+}
+
+for arg in (args) {
+  if (arg === '--') {
+    break
+  }
+  if (arg === '-h' or arg === '--help') {
+    _print-help $task
+    exit
+  }
+}
+
+if (len(args) > 0 and args[0] === '--') {
+  setvar args = args[1:]
+}
+
+if (not get(ENV, 'GUIX_ENVIRONMENT')) {
+  printf 'Enter the Guix shell first: ./scripts/shell.sh\n' >&2
+  exit 1
+}
+
+$task @args
