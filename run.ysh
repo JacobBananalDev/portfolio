@@ -1,0 +1,175 @@
+#!/usr/bin/env ysh
+
+const TASK_FILE = "$_this_dir/run.ysh"
+
+proc _npm-lock-matches-installed {
+  if ! test -f node_modules/.package-lock.json {
+    echo '0'
+    return
+  }
+  var check = r'''
+    const fs = require('fs');
+    const { isDeepStrictEqual } = require('util');
+    const manifest = JSON.parse(fs.readFileSync('package.json'));
+    const lock = JSON.parse(fs.readFileSync('package-lock.json'));
+    const installed = JSON.parse(fs.readFileSync('node_modules/.package-lock.json'));
+    if (!lock.packages || !lock.packages[''] || !installed.packages) process.exit(1);
+    for (const field of ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies']) {
+      if (!isDeepStrictEqual(manifest[field] || {}, lock.packages[''][field] || {})) process.exit(1);
+    }
+    for (const [path, entry] of Object.entries(installed.packages)) {
+      if (!isDeepStrictEqual(entry, lock.packages[path])) process.exit(1);
+    }
+    for (const [path, entry] of Object.entries(lock.packages)) {
+      if (path && !entry.optional && !installed.packages[path]) process.exit(1);
+    }
+  '''
+  if node -e $check {
+    echo '1'
+  } else {
+    echo '0'
+  }
+}
+
+proc _install-npm-dependencies {
+  var fingerprint = $(sha256sum package.json package-lock.json)
+  var node_version = $(node --version)
+  var npm_version = $(npm --version)
+  var platform = $(uname -sm)
+  var state = fingerprint ++ u'\n' ++ node_version ++ u'\n' ++ npm_version ++ u'\n' ++ platform
+  var state_file = 'node_modules/.portfolio-install-state'
+  var matches = false
+
+  if test -f $state_file {
+    if ($(cat $state_file) === state) {
+      setvar matches = true
+    }
+  } elif ($(_npm-lock-matches-installed) === '1') {
+    setvar matches = true
+  }
+
+  if (matches) {
+    if ! npm ls --all --silent >/dev/null {
+      setvar matches = false
+    }
+  }
+
+  if (matches) {
+    printf '%s\n' $state > $state_file
+    echo 'npm dependencies are already installed.'
+  } else {
+    echo 'Installing npm dependencies...'
+    npm ci --no-audit
+    printf '%s\n' $state > $state_file
+  }
+}
+
+## usage: ./run.ysh install [NPM_OPTION...]
+## summary: Install npm dependencies from the lockfile
+## description:
+## Runs npm ci, replacing the existing node_modules directory.
+## options:
+## --ignore-scripts    Skip package lifecycle scripts
+## --no-audit          Skip the npm audit request
+proc install {
+  npm ci @ARGV
+}
+
+## usage: ./run.ysh dev [NEXT_OPTION...]
+## summary: Run the development server
+## description:
+## Starts the Next.js development server.
+## options:
+## -p, --port PORT     Set the server port (default: 3000)
+## -H, --hostname HOST Set the server hostname
+## --webpack           Use webpack instead of Turbopack
+proc dev {
+  npm run dev -- @ARGV
+}
+
+## usage: ./run.ysh build [NEXT_OPTION...]
+## summary: Build the portfolio for production
+## description:
+## Creates an optimized Next.js production build.
+## options:
+## -d, --debug         Enable verbose build output
+## --webpack           Use webpack instead of Turbopack
+proc build {
+  npm run build -- @ARGV
+}
+
+## usage: ./run.ysh lint [ESLINT_OPTION...]
+## summary: Lint the portfolio
+## description:
+## Runs ESLint against TypeScript files in the project.
+## options:
+## --fix               Apply available automatic fixes
+## --max-warnings N    Set the warning threshold
+proc lint {
+  npm run lint -- --ext .ts,.tsx . @ARGV
+}
+
+## usage: ./run.ysh typecheck [TSC_OPTION...]
+## summary: Type-check the portfolio
+## description:
+## Checks the TypeScript project without emitting files.
+## options:
+## -w, --watch         Recheck when files change
+## --pretty BOOL       Enable or disable formatted output
+proc typecheck {
+  ./node_modules/.bin/tsc --noEmit @ARGV
+}
+
+## usage: ./run.ysh version
+## summary: Show the Git-derived project version
+## description:
+## Uses the nearest Git tag, commit distance and hash, with a dirty marker
+## for tracked changes. Falls back to the commit hash when no tag is available.
+proc version {
+  if (len(ARGV) > 0) {
+    echo 'Usage: ./run.ysh version' >&2
+    exit 1
+  }
+  git describe --tags --long --always --dirty
+}
+
+## usage: ./run.ysh penv COMMAND [ARG...]
+## summary: Run a command in the project environment
+## description:
+## Runs a command with the Guix shell environment.
+## For example: ./run.ysh penv code .
+## Use -- before COMMAND to pass --help to the command.
+proc penv {
+  if (len(ARGV) === 0) {
+    echo 'Usage: ./run.ysh penv COMMAND [ARG...]' >&2
+    exit 1
+  }
+  @ARGV
+}
+
+## usage: ./run.ysh vuln
+## summary: Check npm dependencies for vulnerabilities
+## description:
+## Runs npm audit against the project dependencies.
+proc vuln {
+  if (len(ARGV) > 0) {
+    echo 'Usage: ./run.ysh vuln' >&2
+    exit 1
+  }
+
+  echo 'Checking npm dependencies...'
+  npm audit
+}
+
+cd $_this_dir
+
+if (len(ARGV) === 0) {
+  if (not get(ENV, 'GUIX_ENVIRONMENT')) {
+    echo 'Enter the Guix shell first: ./scripts/shell.sh' >&2
+    exit 1
+  }
+  echo 'Checking project dependencies...'
+  _install-npm-dependencies
+}
+
+source "$_this_dir/scripts/lib/task-file.ysh"
