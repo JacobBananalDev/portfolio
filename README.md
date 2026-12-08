@@ -72,18 +72,31 @@ Static assets and preview images
 
 ## 🚀 Development
 
-Install dependencies:
+Install [GNU Guix](https://guix.gnu.org/) and ensure its daemon is running.
+The pinned Guix channel supplies Node.js, npm, Bash, and certificates without
+installing them globally. From the project root, enter the development shell:
 
 ```bash
-npm install
+./scripts/shell.sh
+```
 
-Run development server:
+For an isolated container with network access (required for npm), use:
 
+```bash
+./scripts/shell.sh --container
+```
+
+The container can write to the project directory. The regular shell inherits
+your host environment. Inside either shell, install the project dependencies
+locally in `node_modules` and start the development server:
+
+```bash
+npm ci
 npm run dev
+```
 
-Visit:
+Visit http://localhost:3000. Run `exit` to leave the shell.
 
-http://localhost:3000
 📦 Deployment
 
 Automatically deployed on push to main via Vercel.
